@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday My Rasmalai💐</title>
+    <title>135 Blooms For You — Happy Birthday 💐</title>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
         * {
@@ -63,6 +63,7 @@
             font-weight: 800;
             box-shadow: 0 6px 20px rgba(91, 56, 166, 0.12);
             backdrop-filter: blur(6px);
+            font-variant-numeric: tabular-nums;
         }
 
         .main-heading {
@@ -295,7 +296,7 @@
     <div class="container">
         <div class="top-pills">
             <div class="day-badge">
-                💐 <span>135 Flowers • July 22, 2026 – Dec 4, 2026</span>
+                ⏳ <span id="relationshipTimer">0d • 0h • 0s</span>
             </div>
             <div class="day-badge">
                 🌸 <span id="bloomCounter">Bloomed: 0 / 135</span>
@@ -351,7 +352,7 @@
             </svg>
         </div>
 
-        <div class="click-bouquet-label" onclick="triggerSlowBloom()">Click The Bouquet</div>
+        <div class="click-bouquet-label" onclick="triggerSlowBloom()">Click The Bouqet</div>
 
         <!-- Two Photos of Her -->
         <div class="photos-row">
@@ -367,29 +368,44 @@
         <div class="message-card">
             <div class="love-text">
                 I Love youu sooo muchh babbyyy<br>
-                And I am always with you<br>
-                May you get everything you want on your Special Day<br>
-                This is one of my gifts as i cant be there physically<br>
-                But Here is a 135 Flowers Bouquet for the 135 Days we have been together<br>
-                Always remember, I am always there for you<br>
-                You are never alone<br>
-                And I Love You with all my Heart🩷
+                and i am always with you<br>
+                May your special day be a happy one for you<br>
+                this is one of my gifts as i cant be there physically<br>
+                ut always remeeber i am alawyas there for you
             </div>
 
             <div class="sign-off">
                 Your Loving Boyfriend<br>
-                Mr. Racoon🩷
+                Mr. Racoon
             </div>
 
             <div class="actions-row">
                 <button class="bloom-btn" onclick="triggerSlowBloom()">Bloom More Flowers 🌸</button>
-                <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceNote()">Voice Note 🎙️</button>
+                <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceNote()">Secret Voice Note 🎙️</button>
             </div>
             <div class="voice-status" id="voiceStatus"></div>
         </div>
     </div>
 
     <script>
+        // Live Counter since July 22, 2026 at 2:27 AM IST
+        const START_TIMESTAMP = new Date("2026-07-22T02:27:00+05:30").getTime();
+        const relationshipTimer = document.getElementById('relationshipTimer');
+
+        function updateRelationshipTimer() {
+            const elapsedMs = Math.max(0, Date.now() - START_TIMESTAMP);
+            const totalSeconds = Math.floor(elapsedMs / 1000);
+
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const seconds = totalSeconds % 60;
+
+            relationshipTimer.textContent = `${days}d • ${hours}h • ${seconds}s`;
+        }
+
+        updateRelationshipTimer();
+        setInterval(updateRelationshipTimer, 1000);
+
         const TOTAL_FLOWERS = 135;
         const BLOOM_BATCH_SIZE = 27; // 5 waves of 27 = all 135 flowers
         const flowersLayer = document.getElementById('flowersLayer');
@@ -538,19 +554,19 @@
             if (voiceAudio.paused) {
                 voiceAudio.play().then(() => {
                     voiceBtn.textContent = 'Pause Voice Note ⏸️';
-                    voiceStatus.textContent = 'Playing voice note...';
+                    voiceStatus.textContent = 'Playing secret voice note...';
                 }).catch(() => {
-                    voiceStatus.textContent = 'Error Playing audio.';
+                    voiceStatus.textContent = 'Add "voicenote.mp3" in this folder to enable the secret voice note.';
                 });
             } else {
                 voiceAudio.pause();
-                voiceBtn.textContent = 'Voice Note 🎙️';
+                voiceBtn.textContent = 'Secret Voice Note 🎙️';
                 voiceStatus.textContent = 'Voice note paused.';
             }
         }
 
         voiceAudio.addEventListener('ended', () => {
-            voiceBtn.textContent = 'Voice Note 🎙️';
+            voiceBtn.textContent = 'Secret Voice Note 🎙️';
             voiceStatus.textContent = 'Voice note finished.';
         });
     </script>
